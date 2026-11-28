@@ -13,12 +13,12 @@ export function AnnualChart() {
     <section className="rounded-md border border-muted bg-secondary">
       <header className="flex items-start justify-between gap-4 px-3 py-2">
         <div className="space-y-1">
-          <h2 className="text-sm font-semibold">Pacientes atendidos</h2>
+          <h2 className="text-sm font-medium">Pacientes atendidos</h2>
           <p className="text-xs text-muted-foreground">Por mes durante 2026</p>
         </div>
 
         <div className="space-y-1 text-right">
-          <p className="text-sm font-semibold tabular-nums">{total}</p>
+          <p className="text-sm font-medium tabular-nums">{total}</p>
           <p className="text-xs text-muted-foreground">en lo que va del año</p>
         </div>
       </header>

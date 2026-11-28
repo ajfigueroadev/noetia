@@ -4,75 +4,70 @@ import { Button } from "@/components/ui/button"
 import { manuales } from "@/features/wppsi-iii/manuales.mocks"
 
 import { ArrowRightIcon } from "@solar-icons/react/linear"
+import { ClockCircleIcon, AccessibilityIcon } from "@solar-icons/react/bold-duotone"
+import { Card, CardContent, CardMeta, CardPanel } from "@/components/Card"
 
 export function WppsiManuals() {
   return (
     <section className="grid grid-cols-1 gap-3">
       {manuales.map((manual) => (
-        <article
-          key={manual.nombre}
-          className="flex flex-col overflow-hidden rounded-md border border-muted bg-secondary"
-        >
+        <Card key={manual.nombre}>
           {/* Contenido de la parte superior */}
-          <div className="bg-white space-y-3 p-3 rounded-md">
+          <CardPanel>
             {/* Titulo y descripción */}
-            <header className="space-y-1">
-              <h3 className="text-sm font-bold">{manual.nombre}</h3>
-              <p className="text-xs text-muted-foreground">{manual.descripcion}</p>
-            </header>
+            <CardMeta title={manual.nombre} description={manual.descripcion}></CardMeta>
 
             {/* Grid de información metadata */}
             <dl className="grid grid-cols-1 sm:grid-cols-2 border-t border-muted pt-3">
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <dt className="text-xs text-muted-foreground">Edad de aplicación</dt>
-                <dd className="text-sm font-medium">{manual.edad}</dd>
+                <dd className="inline-flex gap-2 items-center text-sm font-medium">
+                  <AccessibilityIcon className="size-4" /> {manual.edad}
+                </dd>
               </div>
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <dt className="text-xs text-muted-foreground">Duración aproximada</dt>
-                <dd className="text-sm font-medium">{manual.duracion}</dd>
+                <dd className="inline-flex gap-2 items-center text-sm font-medium">
+                  <ClockCircleIcon className="size-4" /> {manual.duracion}
+                </dd>
               </div>
             </dl>
-          </div>
+          </CardPanel>
 
           {/* Grid de subpruebas principales */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-3">
+          <CardContent>
             {manual.subpruebas.filter((grupo) => grupo.tipo === 'Principales').map((grupo) => (
-              <section className="space-y-2">
-                <h4 className="text-xs font-semibold">{grupo.tipo}</h4>
+              <section className="flex flex-col gap-2">
+                <h4 className="text-xs font-semibold">{grupo.tipo}:</h4>
 
-                {grupo.items.map((item) => <p className="text-xs text-muted-foreground">- {item}</p>)}
+                <p className="text-xs text-muted-foreground">{grupo.items.map((item) => item).join(", ")}</p>
               </section>
             ))}
 
             {/* Grid de subpruebas suplementarias */}
             {manual.subpruebas.filter((grupo) => grupo.tipo === 'Suplementarias').map((grupo) => (
-              <section className="space-y-2">
-                <h4 className="text-xs font-semibold">{grupo.tipo}</h4>
+              <section className="flex flex-col gap-2">
+                <h4 className="text-xs font-semibold">{grupo.tipo}:</h4>
 
-                {grupo.items.map((item) => <p className="text-xs text-muted-foreground">- {item}</p>)}
+                <p className="text-xs text-muted-foreground">{grupo.items.map((item) => item).join(", ")}</p>
               </section>
             ))}
 
             {/* Grid de subpruebas opcionales */}
             {manual.subpruebas.filter((grupo) => grupo.tipo === 'Opcionales').map((grupo) => (
-              <section className="space-y-2">
-                <h4 className="text-xs font-semibold">{grupo.tipo}</h4>
+              <section className="flex flex-col gap-2">
+                <h4 className="text-xs font-semibold">{grupo.tipo}:</h4>
 
-                {grupo.items.map((item) => <p className="text-xs text-muted-foreground">- {item}</p>)}
+                <p className="text-xs text-muted-foreground">{grupo.items.map((item) => item).join(", ")}</p>
               </section>
             ))}
-          </div>
 
-          {/* Acciones establecidas para la prueba */}
-          <footer className="ml-auto p-3">
-            <Link to="/wpsii-iii/prueba">
-              <Button variant={'default'}>
-                Aplicar prueba
-                <ArrowRightIcon/>
-              </Button>
+            {/* Acciones establecidas para la prueba */}
+            <Link to="/wpsii-iii/prueba" className="ml-auto">
+              <Button variant={'default'}> Aplicar prueba <ArrowRightIcon/> </Button>
             </Link>
-          </footer>
-        </article>
+          </CardContent>
+        </Card>
       ))}
     </section>
   )

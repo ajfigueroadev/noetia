@@ -26,8 +26,8 @@ export function Sidebar() {
       {/* Contenido de la barra lateral */}
       <section className="flex flex-col flex-1 w-full gap-3 mt-4">
         {/* Seccion de la barra lateral (Main Home) */}
-        <section className="flex flex-col gap-1 w-full">
-          <h2 className="text-xs font-medium mb-1">Espacio de Trabajo</h2>
+        <section className="flex flex-col w-full">
+          <h2 className="text-xs font-medium mb-2">Espacio de Trabajo</h2>
 
           <Link to="/">
             {({ isActive }) => (
@@ -55,8 +55,8 @@ export function Sidebar() {
         </section>
 
         {/* Seccion de la barra lateral (Pruebas) */}
-        <section className="flex flex-col gap-1 border-t pt-4 w-full">
-          <h2 className="text-xs font-medium mb-1">Pruebas Psicometricas</h2>
+        <section className="flex flex-col border-t pt-4 w-full">
+          <h2 className="text-xs font-medium mb-2">Pruebas Psicometricas</h2>
 
           <Link to="/wisc-v">
             {({ isActive }) => (
@@ -84,8 +84,8 @@ export function Sidebar() {
         </section>
 
         {/* Seccion de la barra lateral (Administración) */}
-        <section className="flex flex-col gap-1 border-t pt-4 w-full">
-          <h2 className="text-xs font-medium mb-1">Administraciónes</h2>
+        <section className="flex flex-col border-t pt-4 w-full">
+          <h2 className="text-xs font-medium mb-2">Administraciónes</h2>
 
           <Link to="/roles-permisos">
             {({ isActive }) => (

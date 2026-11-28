@@ -1,13 +1,14 @@
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { manuales } from '@/features/wppsi-iii/manuales.mocks'
-import { AltArrowRightIcon } from '@solar-icons/react/linear'
 import { createFileRoute } from '@tanstack/react-router'
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar } from '@/components/ui/calendar';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { format } from "date-fns"
+import { PageHeader } from '@/components/PageHeader';
+import { Card, CardContent, CardMeta, CardPanel } from '@/components/Card';
 
 export const Route = createFileRoute('/_home/wpsii-iii/prueba')({  component: PruebaPage })
 
@@ -34,22 +35,19 @@ function PruebaPage() {
       : '';
 
   return (
-    <section className='space-y-4'>
-      <header className="space-y-2">
-        <h1 className="flex gap-1 items-center text-base font-extrabold">
-          WPPSI-III <AltArrowRightIcon className="size-3" /> {manual?.nombre}
-        </h1>
-        <p className="text-xs text-muted-foreground">{manual?.descripcion}</p>
-      </header>
+    <section className='grid grid-cols-1 gap-4'>
+      <PageHeader title={["WPPSI-III", manual?.nombre]} description={manual?.descripcion}/>
 
       {/* Formulario Inicial de Información */}
-      <div className='flex bg-secondary border border-muted rounded-md flex-col'>
-        <header className='flex flex-col gap-1 p-3'>
-          <h2 className='text-sm font-semibold'>Información de la Consulta</h2>
-          <p className='text-xs text-muted-foreground'>Ingresa los datos iniciales sobre este expediente.</p>
-        </header>
+      <Card>
+        <CardContent>
+          <CardMeta
+            title={"Información de la Consulta"}
+            description="Ingresa los datos iniciales sobre este expediente."
+          />
+        </CardContent>
 
-        <div className='bg-white p-3 rounded-md grid grid-cols-1 gap-3'>
+        <CardPanel>
           <div className='grid grid-cols-2 gap-3'>
             <Field orientation={'vertical'}>
               <FieldLabel aria-required htmlFor='nombre-paciente'>Nombre del niño/niña</FieldLabel>
@@ -66,17 +64,19 @@ function PruebaPage() {
             <FieldLabel aria-required htmlFor='nombre-examinador'>Nombre del examinador</FieldLabel>
             <Input id='nombre-examinador' placeholder='Nombre del examinador.'/>
           </Field>
-        </div>
-      </div>
+        </CardPanel>
+      </Card>
 
       {/* Formulario Calculo de edad del niño */}
-      <div className='flex bg-secondary border border-muted rounded-md flex-col'>
-        <header className='flex flex-col gap-1 p-3'>
-          <h2 className='text-sm font-semibold'>Calculo de la Edad</h2>
-          <p className='text-xs text-muted-foreground'>Ingresa las fechas para hacer el calculo de edad.</p>
-        </header>
+      <Card>
+        <CardContent>
+          <CardMeta
+            title={"Calculo de la Edad"}
+            description="Ingresa las fechas para hacer el calculo de edad."
+          />
+        </CardContent>
 
-        <div className='bg-white p-3 rounded-md grid grid-cols-3 gap-3'>
+        <CardPanel>
           <Field orientation={'vertical'}>
             <FieldLabel aria-required htmlFor='fecha-evaluación'>
               Fecha de evaluación
@@ -138,8 +138,8 @@ function PruebaPage() {
               placeholder="Calculo automáticamente."
             />
           </Field>
-        </div>
-      </div>
+        </CardPanel>
+      </Card>
     </section>
   )
 }

@@ -21,12 +21,12 @@ export function StatPatients() {
   return (
     <section className="flex flex-col rounded-md border border-muted bg-secondary">
       <div className="space-y-1 p-3">
-        <h2 className="text-sm font-semibold">Últimos pacientes atendidos</h2>
+        <h2 className="text-sm font-medium">Últimos pacientes atendidos</h2>
         <p className="text-xs text-muted-foreground">Las 5 evaluaciones más recientes</p>
       </div>
 
       <div className="grid grid-cols-1 bg-white rounded-md p-3 gap-4">
-        {ULTIMOS.map((patient) => <PatientCard patient={patient}/>)}
+        {ULTIMOS.map((patient) => <PatientCard key={patient.nombre} patient={patient}/>)}
       </div>
     </section>
   )

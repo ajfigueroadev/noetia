@@ -2,13 +2,13 @@ export const manuales = [
   {
     id: 'preescolar-inicial',
     nombre: 'WPPSI-III (2:6 – 3:11)',
-    descripcion: 'Primer nivel de la escala. Evalúa la capacidad cognitiva en la primera infancia mediante tareas verbales y de ejecución breves.',
+    descripcion: 'Explora las habilidades cognitivas durante la primera infancia, evaluando aspectos como el lenguaje, la percepción visual y la resolución de problemas mediante actividades adaptadas a la edad.',
     edad: '2 años 6 meses a 3 años 11 meses',
-    duracion: '30 a 45 min',
+    duracion: '30 a 45 minutos',
     subpruebas: [
       {
         tipo: 'Principales',
-        items: ['Vocabulario receptivo','Información','Diseño con cubos','Rompecabezas',],
+        items: ['Vocabulario receptivo', 'Información', 'Diseño con cubos', 'Rompecabezas'],
       },
       {
         tipo: 'Suplementarias',
@@ -19,22 +19,22 @@ export const manuales = [
   {
     id: 'preescolar-avanzado',
     nombre: 'WPPSI-III (4:0 – 7:3)',
-    descripcion: 'Segundo nivel de la escala. Amplía la evaluación con tareas de razonamiento, lenguaje y velocidad de procesamiento.',
+    descripcion: 'Evalúa habilidades cognitivas como el razonamiento, la comprensión verbal, la formación de conceptos y el procesamiento visual mediante tareas variadas.',
     edad: '4 años a 7 años 3 meses',
-    duracion: '45 a 60 min',
+    duracion: '45 a 60 minutos',
     subpruebas: [
       {
         tipo: 'Principales',
-        items: ['Diseño con cubos','Información','Matrices','Vocabulario','Conceptos con dibujos','Pistas','Claves'],
+        items: ['Diseño con cubos', 'Información', 'Matrices', 'Vocabulario', 'Conceptos con dibujos', 'Pistas', 'Claves'],
       },
       {
         tipo: 'Suplementarias',
-        items: ['Búsqueda de símbolos','Comprensión','Figuras incompletas','Semejanzas','Rompecabezas'],
+        items: ['Búsqueda de símbolos', 'Comprensión', 'Figuras incompletas', 'Semejanzas', 'Rompecabezas'],
       },
       {
         tipo: 'Opcionales',
-        items: ['Vocabulario receptivo','Denominaciones'],
+        items: ['Vocabulario receptivo', 'Denominaciones'],
       },
     ],
   },
-]
+];

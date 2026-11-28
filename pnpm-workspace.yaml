@@ -1,7 +1,3 @@
-packages: []
-
 allowBuilds:
-  esbuild: true
-  lightningcss: true
-  unrs-resolver: true
-  msw: false
+  lightningcss: set this to true or false
+  unrs-resolver: set this to true or false

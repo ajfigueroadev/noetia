@@ -32,8 +32,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         </SolarProvider>
 
         <TanStackDevtools plugins={[{
-            name: "Tanstack Router",
-            render: <TanStackRouterDevtoolsPanel />,
+          name: "Tanstack Router",
+          render: <TanStackRouterDevtoolsPanel />,
         }]}/>
 
         <Scripts />
