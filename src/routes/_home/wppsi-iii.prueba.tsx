@@ -1,18 +1,22 @@
-import { Field, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { manuales } from '@/features/wppsi-iii/manuales.mocks'
-import { createFileRoute } from '@tanstack/react-router'
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from '@/components/ui/calendar';
-import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { format } from "date-fns"
-import { PageHeader } from '@/components/PageHeader';
-import { Card, CardContent, CardMeta, CardPanel } from '@/components/Card';
-import { VocabularioReceptivo } from '@/features/wppsi-iii/components/pruebas/VocabularioReceptivo';
-import { ReglasPrueba } from '@/features/wppsi-iii/components/pruebas/ReglasPruebas';
+import { Link, createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/_home/wpsii-iii/prueba')({  component: PruebaPage })
+import { PageHeader } from '@/components/PageHeader';
+
+import { WppsiInstrucciones } from '@/features/wppsi-iii/components/WppsiInstrucciones';
+import { WppsiRompeCabezas } from '@/features/wppsi-iii/components/WppsiRompeCabezas';
+import { WppsiVocabularioReceptivo } from '@/features/wppsi-iii/components/WppsiVocabularioReceptivo';
+import { WppsiManualesMocks } from '@/features/wppsi-iii/manuales.mocks'
+
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Calendar } from '@/components/ui/calendar';
+import { Card, CardContent, CardMeta, CardPanel } from '@/components/Card';
+import { Field, FieldLabel } from '@/components/ui/field';
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+
+export const Route = createFileRoute('/_home/wppsi-iii/prueba')({ component: PruebaPage })
 
 function PruebaPage() {
   const [formulario, setFormulario] = useState<{
@@ -26,7 +30,7 @@ function PruebaPage() {
   });
 
   // TODO: Esta ruta sera mediante un $id para obtener esto dinamicamente.
-  const manual = manuales.find((m) => m.id === 'preescolar-inicial');
+  const manual = WppsiManualesMocks.find((m) => m.id === 'preescolar-inicial');
 
   const edad =
     formulario.nacimiento && formulario.evaluación
@@ -39,21 +43,27 @@ function PruebaPage() {
   return (
     <section className='grid grid-cols-1 gap-3'>
       <div className='flex items-center justify-between'>
-        <PageHeader title={["WPPSI-III", manual?.nombre]}/>
-        <Button variant={'default'}>Regresar</Button>
+        <PageHeader
+          title={["WPPSI-III", manual?.nombre]}
+          description="Evaluación de las capacidades cognitivas en niños y niñas."
+        />
+
+        <Link to='/wppsi-iii'>
+          <Button variant={'default'}>Regresar</Button>
+        </Link>
       </div>
 
       <div className='flex justify-between items-center  mt-2 gap-1'>
-        <p className='text-sm font-medium'>Modulos</p>
-        <p className='text-xs text-muted-foreground'>Elementos de la prueba que se tienen que rellenar.</p>
+        <p className='text-sm font-medium'>Módulos (4)</p>
+        <p className='text-xs text-muted-foreground'>Completa cada sección del protocolo.</p>
       </div>
 
       {/* Formulario Inicial de Información */}
       <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
-            title={"Información de la Consulta"}
-            description="Ingresa los datos iniciales sobre este expediente."
+            title={"1. Datos generales"}
+            description="Identificación del niño o niña y de la persona examinadora."
           />
         </CardContent>
 
@@ -79,8 +89,8 @@ function PruebaPage() {
       <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
-            title={"Calculo de la Edad"}
-            description="Ingresa las fechas para hacer el calculo de edad."
+            title={"2. Edad Cronologica"}
+            description="Se calcula a partir de las fechas de evaluación y nacimiento."
           />
         </CardContent>
 
@@ -150,19 +160,36 @@ function PruebaPage() {
       </Card>
 
       {/* Formulario de la subprueba vocabulario receptivo.  */}
-      <Card>
+      <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
-            title={"Subprueba: Vocabulario Receptivo"}
-            description="Prueba para el niño/niña sobre la instrumentalización del vocabulario."
+            title={"3. Vocabulario receptivo"}
+            description="El niño o niña identifica imágenes a partir de palabras que escucha."
           />
         </CardContent>
 
         <CardPanel className='p-0'>
-          <ReglasPrueba />
-          <VocabularioReceptivo/>
+          <WppsiInstrucciones />
+          <WppsiVocabularioReceptivo/>
         </CardPanel>
       </Card>
+
+      {/* Formulario de la subprueba rompecabezas.  */}
+      <Card defaultOpen={false}>
+        <CardContent>
+          <CardMeta
+            title={"4. Rompecabezas"}
+            description="El niño o niña completa figuras seleccionando las piezas correspondientes."
+          />
+        </CardContent>
+
+        <CardPanel className='p-0'>
+          <WppsiInstrucciones />
+          <WppsiRompeCabezas/>
+        </CardPanel>
+      </Card>
+
+      <Button variant={'default'}>Entregar Evaluación</Button>
     </section>
   )
 }

@@ -11,12 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteRouteImport } from './routes/_home/route'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
-import { Route as HomeConfiguracionesRouteImport } from './routes/_home/configuraciones'
 import { Route as HomePacientesRouteImport } from './routes/_home/pacientes'
-import { Route as HomeRolesPermisosRouteImport } from './routes/_home/roles-permisos'
-import { Route as HomeWiscVRouteImport } from './routes/_home/wisc-v'
-import { Route as HomeWpsiiIiiIndexRouteImport } from './routes/_home/wpsii-iii.index'
-import { Route as HomeWpsiiIiiPruebaRouteImport } from './routes/_home/wpsii-iii.prueba'
+import { Route as HomeWppsiIiiIndexRouteImport } from './routes/_home/wppsi-iii.index'
+import { Route as HomeWppsiIiiPruebaRouteImport } from './routes/_home/wppsi-iii.prueba'
 
 const HomeRouteRoute = HomeRouteRouteImport.update({
   id: '/_home',
@@ -27,95 +24,54 @@ const HomeIndexRoute = HomeIndexRouteImport.update({
   path: '/',
   getParentRoute: () => HomeRouteRoute,
 } as any)
-const HomeConfiguracionesRoute = HomeConfiguracionesRouteImport.update({
-  id: '/configuraciones',
-  path: '/configuraciones',
-  getParentRoute: () => HomeRouteRoute,
-} as any)
 const HomePacientesRoute = HomePacientesRouteImport.update({
   id: '/pacientes',
   path: '/pacientes',
   getParentRoute: () => HomeRouteRoute,
 } as any)
-const HomeRolesPermisosRoute = HomeRolesPermisosRouteImport.update({
-  id: '/roles-permisos',
-  path: '/roles-permisos',
+const HomeWppsiIiiIndexRoute = HomeWppsiIiiIndexRouteImport.update({
+  id: '/wppsi-iii/',
+  path: '/wppsi-iii/',
   getParentRoute: () => HomeRouteRoute,
 } as any)
-const HomeWiscVRoute = HomeWiscVRouteImport.update({
-  id: '/wisc-v',
-  path: '/wisc-v',
-  getParentRoute: () => HomeRouteRoute,
-} as any)
-const HomeWpsiiIiiIndexRoute = HomeWpsiiIiiIndexRouteImport.update({
-  id: '/wpsii-iii/',
-  path: '/wpsii-iii/',
-  getParentRoute: () => HomeRouteRoute,
-} as any)
-const HomeWpsiiIiiPruebaRoute = HomeWpsiiIiiPruebaRouteImport.update({
-  id: '/wpsii-iii/prueba',
-  path: '/wpsii-iii/prueba',
+const HomeWppsiIiiPruebaRoute = HomeWppsiIiiPruebaRouteImport.update({
+  id: '/wppsi-iii/prueba',
+  path: '/wppsi-iii/prueba',
   getParentRoute: () => HomeRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
-  '/configuraciones': typeof HomeConfiguracionesRoute
   '/pacientes': typeof HomePacientesRoute
-  '/roles-permisos': typeof HomeRolesPermisosRoute
-  '/wisc-v': typeof HomeWiscVRoute
-  '/wpsii-iii/prueba': typeof HomeWpsiiIiiPruebaRoute
-  '/wpsii-iii/': typeof HomeWpsiiIiiIndexRoute
+  '/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/wppsi-iii/': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRoutesByTo {
-  '/configuraciones': typeof HomeConfiguracionesRoute
   '/pacientes': typeof HomePacientesRoute
-  '/roles-permisos': typeof HomeRolesPermisosRoute
-  '/wisc-v': typeof HomeWiscVRoute
   '/': typeof HomeIndexRoute
-  '/wpsii-iii/prueba': typeof HomeWpsiiIiiPruebaRoute
-  '/wpsii-iii': typeof HomeWpsiiIiiIndexRoute
+  '/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/wppsi-iii': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_home': typeof HomeRouteRouteWithChildren
-  '/_home/configuraciones': typeof HomeConfiguracionesRoute
   '/_home/pacientes': typeof HomePacientesRoute
-  '/_home/roles-permisos': typeof HomeRolesPermisosRoute
-  '/_home/wisc-v': typeof HomeWiscVRoute
   '/_home/': typeof HomeIndexRoute
-  '/_home/wpsii-iii/prueba': typeof HomeWpsiiIiiPruebaRoute
-  '/_home/wpsii-iii/': typeof HomeWpsiiIiiIndexRoute
+  '/_home/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/_home/wppsi-iii/': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/configuraciones'
-    | '/pacientes'
-    | '/roles-permisos'
-    | '/wisc-v'
-    | '/wpsii-iii/prueba'
-    | '/wpsii-iii/'
+  fullPaths: '/' | '/pacientes' | '/wppsi-iii/prueba' | '/wppsi-iii/'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/configuraciones'
-    | '/pacientes'
-    | '/roles-permisos'
-    | '/wisc-v'
-    | '/'
-    | '/wpsii-iii/prueba'
-    | '/wpsii-iii'
+  to: '/pacientes' | '/' | '/wppsi-iii/prueba' | '/wppsi-iii'
   id:
     | '__root__'
     | '/_home'
-    | '/_home/configuraciones'
     | '/_home/pacientes'
-    | '/_home/roles-permisos'
-    | '/_home/wisc-v'
     | '/_home/'
-    | '/_home/wpsii-iii/prueba'
-    | '/_home/wpsii-iii/'
+    | '/_home/wppsi-iii/prueba'
+    | '/_home/wppsi-iii/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -138,13 +94,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeIndexRouteImport
       parentRoute: typeof HomeRouteRoute
     }
-    '/_home/configuraciones': {
-      id: '/_home/configuraciones'
-      path: '/configuraciones'
-      fullPath: '/configuraciones'
-      preLoaderRoute: typeof HomeConfiguracionesRouteImport
-      parentRoute: typeof HomeRouteRoute
-    }
     '/_home/pacientes': {
       id: '/_home/pacientes'
       path: '/pacientes'
@@ -152,55 +101,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomePacientesRouteImport
       parentRoute: typeof HomeRouteRoute
     }
-    '/_home/roles-permisos': {
-      id: '/_home/roles-permisos'
-      path: '/roles-permisos'
-      fullPath: '/roles-permisos'
-      preLoaderRoute: typeof HomeRolesPermisosRouteImport
+    '/_home/wppsi-iii/': {
+      id: '/_home/wppsi-iii/'
+      path: '/wppsi-iii'
+      fullPath: '/wppsi-iii/'
+      preLoaderRoute: typeof HomeWppsiIiiIndexRouteImport
       parentRoute: typeof HomeRouteRoute
     }
-    '/_home/wisc-v': {
-      id: '/_home/wisc-v'
-      path: '/wisc-v'
-      fullPath: '/wisc-v'
-      preLoaderRoute: typeof HomeWiscVRouteImport
-      parentRoute: typeof HomeRouteRoute
-    }
-    '/_home/wpsii-iii/': {
-      id: '/_home/wpsii-iii/'
-      path: '/wpsii-iii'
-      fullPath: '/wpsii-iii/'
-      preLoaderRoute: typeof HomeWpsiiIiiIndexRouteImport
-      parentRoute: typeof HomeRouteRoute
-    }
-    '/_home/wpsii-iii/prueba': {
-      id: '/_home/wpsii-iii/prueba'
-      path: '/wpsii-iii/prueba'
-      fullPath: '/wpsii-iii/prueba'
-      preLoaderRoute: typeof HomeWpsiiIiiPruebaRouteImport
+    '/_home/wppsi-iii/prueba': {
+      id: '/_home/wppsi-iii/prueba'
+      path: '/wppsi-iii/prueba'
+      fullPath: '/wppsi-iii/prueba'
+      preLoaderRoute: typeof HomeWppsiIiiPruebaRouteImport
       parentRoute: typeof HomeRouteRoute
     }
   }
 }
 
 interface HomeRouteRouteChildren {
-  HomeConfiguracionesRoute: typeof HomeConfiguracionesRoute
   HomePacientesRoute: typeof HomePacientesRoute
-  HomeRolesPermisosRoute: typeof HomeRolesPermisosRoute
-  HomeWiscVRoute: typeof HomeWiscVRoute
   HomeIndexRoute: typeof HomeIndexRoute
-  HomeWpsiiIiiPruebaRoute: typeof HomeWpsiiIiiPruebaRoute
-  HomeWpsiiIiiIndexRoute: typeof HomeWpsiiIiiIndexRoute
+  HomeWppsiIiiPruebaRoute: typeof HomeWppsiIiiPruebaRoute
+  HomeWppsiIiiIndexRoute: typeof HomeWppsiIiiIndexRoute
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
-  HomeConfiguracionesRoute: HomeConfiguracionesRoute,
   HomePacientesRoute: HomePacientesRoute,
-  HomeRolesPermisosRoute: HomeRolesPermisosRoute,
-  HomeWiscVRoute: HomeWiscVRoute,
   HomeIndexRoute: HomeIndexRoute,
-  HomeWpsiiIiiPruebaRoute: HomeWpsiiIiiPruebaRoute,
-  HomeWpsiiIiiIndexRoute: HomeWpsiiIiiIndexRoute,
+  HomeWppsiIiiPruebaRoute: HomeWppsiIiiPruebaRoute,
+  HomeWppsiIiiIndexRoute: HomeWppsiIiiIndexRoute,
 }
 
 const HomeRouteRouteWithChildren = HomeRouteRoute._addFileChildren(

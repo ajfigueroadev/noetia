@@ -3,25 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "./ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar'
 
-import {
-  Home2Icon as HomeBold,
-  MedicalKitIcon as MedicalBold,
-  FileTextIcon as FileTextBold,
-  KeyIcon as KeyBold,
-  Document2Icon as DocumentBold,
-  PanelLeftIcon, SettingsIcon,
-} from '@solar-icons/react/bold'
+import { Home2Icon, MedicalKitIcon, FolderIcon, KeyIcon, QuestionCircleIcon, SettingsIcon } from '@solar-icons/react/bold'
 
 export function Sidebar() {
   return (
     <aside className="flex flex-col h-dvh w-52 shrink-0 border-r border-muted bg-secondary p-3">
-      <header className="flex justify-between items-center w-full">
-        <h1 className="text-xl font-extrabold">Noetia.</h1>
-
-        <Button variant={'outline'}>
-          <PanelLeftIcon/>
-        </Button>
-      </header>
+      <h1 className="text-xl font-extrabold">Noetia.</h1>
 
       {/* Contenido de la barra lateral */}
       <section className="flex flex-col flex-1 w-full gap-3 mt-4">
@@ -35,7 +22,7 @@ export function Sidebar() {
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <HomeBold />
+                <Home2Icon />
                 Dashboard
               </Button>
             )}
@@ -47,7 +34,7 @@ export function Sidebar() {
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <MedicalBold />
+                <MedicalKitIcon />
                 Pacientes
               </Button>
             )}
@@ -56,27 +43,27 @@ export function Sidebar() {
 
         {/* Seccion de la barra lateral (Pruebas) */}
         <section className="flex flex-col border-t pt-4 w-full">
-          <h2 className="text-xs font-medium mb-2">Pruebas Psicometricas</h2>
+          <h2 className="text-xs font-medium mb-2">Modulos Psicometricas</h2>
 
-          <Link to="/wisc-v">
+          <Link to="/pacientes">
             {({ isActive }) => (
               <Button
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <FileTextBold />
+                <FolderIcon />
                 Wisc-V
               </Button>
             )}
           </Link>
 
-          <Link to="/wpsii-iii">
+          <Link to="/wppsi-iii">
             {({ isActive }) => (
               <Button
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <FileTextBold />
+                <FolderIcon />
                 Wpssi-III
               </Button>
             )}
@@ -87,19 +74,19 @@ export function Sidebar() {
         <section className="flex flex-col border-t pt-4 w-full">
           <h2 className="text-xs font-medium mb-2">Administraciónes</h2>
 
-          <Link to="/roles-permisos">
+          <Link to="/pacientes">
             {({ isActive }) => (
               <Button
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <KeyBold />
+                <KeyIcon />
                 Roles & Permisos
               </Button>
             )}
           </Link>
 
-          <Link to="/configuraciones">
+          <Link to="/pacientes">
             {({ isActive }) => (
               <Button
                 variant={isActive ? "default" : "ghost"}
@@ -111,13 +98,13 @@ export function Sidebar() {
             )}
           </Link>
 
-          <Link to="/configuraciones">
+          <Link to="/pacientes">
             {({ isActive }) => (
               <Button
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
-                <DocumentBold />
+                <QuestionCircleIcon />
                 Ayuda & Recursos
               </Button>
             )}

@@ -1,9 +1,8 @@
 import { RoundAltArrowRightIcon, StopwatchIcon, PenIcon } from "@solar-icons/react/bold-duotone";
 
-/** Banner azul con las reglas de aplicación de la subprueba */
-export function ReglasPrueba() {
+export function WppsiInstrucciones() {
   return (
-    <div className="grid grid-cols-3 rounded-md bg-primary p-3 text-primary-foreground">
+    <div className="grid grid-cols-[1fr_1.5fr_1fr] rounded-md bg-primary p-3 text-primary-foreground">
       <div className="flex items-start gap-3">
         <RoundAltArrowRightIcon className="size-4 shrink-0" />
         <div>
@@ -17,7 +16,7 @@ export function ReglasPrueba() {
         <StopwatchIcon className="size-4 shrink-0" />
         <div>
           <h3 className="text-sm font-semibold">Descontinuación</h3>
-          <p className="text-xs opacity-80">Después de 2 puntuaciones consecutivas de 0</p>
+          <p className="text-xs opacity-80">Después de 5 puntuaciones consecutivas de 0</p>
         </div>
       </div>
 

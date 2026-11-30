@@ -1,19 +1,18 @@
 import { Link } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 
-import { manuales } from "@/features/wppsi-iii/manuales.mocks"
+import { WppsiManualesMocks } from "@/features/wppsi-iii/manuales.mocks"
 
 import { ArrowRightIcon } from "@solar-icons/react/linear"
 import { ClockCircleIcon, AccessibilityIcon } from "@solar-icons/react/bold-duotone"
 import { Card, CardContent, CardMeta, CardPanel } from "@/components/Card"
 
-export function WppsiManuals() {
+export function WppsiManuales() {
   return (
     <section className="grid grid-cols-1 gap-3">
-      {manuales.map((manual) => (
-        <Card key={manual.nombre}>
-          {/* Contenido de la parte superior */}
-          <CardPanel>
+      {WppsiManualesMocks.map((manual) => (
+        <Card key={manual.nombre} defaultOpen={false}>
+          <CardContent>
             {/* Titulo y descripción */}
             <CardMeta title={manual.nombre} description={manual.descripcion}></CardMeta>
 
@@ -32,10 +31,9 @@ export function WppsiManuals() {
                 </dd>
               </div>
             </dl>
-          </CardPanel>
+          </CardContent>
 
-          {/* Grid de subpruebas principales */}
-          <CardContent>
+          <CardPanel>
             {manual.subpruebas.filter((grupo) => grupo.tipo === 'Principales').map((grupo) => (
               <section className="flex flex-col gap-2">
                 <h4 className="text-xs font-semibold">{grupo.tipo}:</h4>
@@ -63,10 +61,10 @@ export function WppsiManuals() {
             ))}
 
             {/* Acciones establecidas para la prueba */}
-            <Link to="/wpsii-iii/prueba" className="ml-auto">
+            <Link to="/wppsi-iii/prueba" className="ml-auto">
               <Button variant={'default'}> Aplicar prueba <ArrowRightIcon/> </Button>
             </Link>
-          </CardContent>
+          </CardPanel>
         </Card>
       ))}
     </section>

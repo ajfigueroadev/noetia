@@ -7,7 +7,6 @@ import { PacienteDetalle } from '@/features/pacientes/components/PacienteDetalle
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
 import { MagnifierIcon } from '@solar-icons/react/bold'
 import { Button } from '@/components/ui/button';
-import { EyeIcon } from '@solar-icons/react/bold-duotone';
 import { AltArrowRightIcon } from '@solar-icons/react/linear';
 
 export const Route = createFileRoute('/_home/pacientes')({ component: Pacientes });

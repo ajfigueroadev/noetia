@@ -43,7 +43,7 @@ export const ITEMS_VOCABULARIO_RECEPTIVO = [
   { texto: "Señala la línea horizontal", opciones: ["1", "2", "3", "4", "NS"] },
 ]
 
-export function VocabularioReceptivo() {
+export function WppsiVocabularioReceptivo() {
   return (
     <div className="grid grid-cols-[2fr_auto_1fr] items-center gap-3 p-3">
       {ITEMS_VOCABULARIO_RECEPTIVO.map((item, index) => (

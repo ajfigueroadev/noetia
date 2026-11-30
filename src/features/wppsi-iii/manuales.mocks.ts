@@ -1,4 +1,4 @@
-export const manuales = [
+export const WppsiManualesMocks = [
   {
     id: 'preescolar-inicial',
     nombre: 'WPPSI-III (2:6 – 3:11)',

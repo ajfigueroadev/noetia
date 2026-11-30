@@ -2,9 +2,9 @@ import { createFileRoute } from '@tanstack/react-router'
 
 import { PageHeader } from '@/components/PageHeader';
 
-import { WppsiManuals } from '@/features/wppsi-iii/components/WppsiManuals';
+import { WppsiManuales } from '@/features/wppsi-iii/components/WppsiManuales';
 
-export const Route = createFileRoute('/_home/wpsii-iii/')({ component: RouteComponent });
+export const Route = createFileRoute('/_home/wppsi-iii/')({ component: RouteComponent });
 
 function RouteComponent() {
   return (
@@ -14,7 +14,7 @@ function RouteComponent() {
         description="Explora y selecciona el instrumento de evaluación que deseas aplicar."
       />
 
-      <WppsiManuals />
+      <WppsiManuales />
     </section>
   )
 }
