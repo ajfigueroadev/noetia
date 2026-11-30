@@ -21,13 +21,13 @@ export function WppsiManuals() {
             <dl className="grid grid-cols-1 sm:grid-cols-2 border-t border-muted pt-3">
               <div className="space-y-2">
                 <dt className="text-xs text-muted-foreground">Edad de aplicación</dt>
-                <dd className="inline-flex gap-2 items-center text-sm font-medium">
+                <dd className="inline-flex gap-2 items-center text-xs font-medium">
                   <AccessibilityIcon className="size-4" /> {manual.edad}
                 </dd>
               </div>
               <div className="space-y-2">
                 <dt className="text-xs text-muted-foreground">Duración aproximada</dt>
-                <dd className="inline-flex gap-2 items-center text-sm font-medium">
+                <dd className="inline-flex gap-2 items-center text-xs font-medium">
                   <ClockCircleIcon className="size-4" /> {manual.duracion}
                 </dd>
               </div>

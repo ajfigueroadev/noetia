@@ -1,21 +1,48 @@
 import * as React from "react"
 
 import { cn } from "cn"
+import { Button } from "./ui/button"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+type CardContextValue = {
+  open: boolean
+  toggle: () => void
+  panelId: string
+}
+
+const CardContext = React.createContext<CardContextValue | null>(null)
+
+function useCard() {
+  const context = React.useContext(CardContext)
+  if (!context) {
+    throw new Error("CardMeta y CardPanel deben usarse dentro de <Card>")
+  }
+  return context
+}
+
+type CardProps = React.ComponentProps<"div"> & {
+  defaultOpen?: boolean
+}
+
+function Card({ className, defaultOpen = true, ...props }: CardProps) {
+  const [open, setOpen] = React.useState(defaultOpen)
+  const panelId = React.useId()
+  const toggle = () => setOpen((value) => !value)
+
   return (
-    <div
-      data-slot="card"
-      className={cn("flex flex-col rounded-md border border-muted bg-secondary", className)}
-      {...props}
-    />
+    <CardContext.Provider value={{ open, toggle, panelId }}>
+      <div
+        data-slot="card"
+        className={cn("flex flex-col rounded-md border border-muted bg-secondary", className)}
+        {...props}
+      />
+    </CardContext.Provider>
   )
 }
 
 function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="card-header"
+      data-slot="card-content"
       className={cn("flex flex-col w-full gap-3 p-3", className)}
       {...props}
     />
@@ -28,29 +55,53 @@ type CardMetaProps = Omit<React.ComponentProps<"div">, "title"> & {
 }
 
 function CardMeta({ className, title, description, ...props }: CardMetaProps) {
+  const { open, toggle, panelId } = useCard()
+
   return (
     <div
       data-slot="card-meta"
-      className={cn("flex min-w-0 flex-col gap-1", className)}
+      className={cn("flex min-w-0 justify-between items-start", className)}
       {...props}
     >
-      <h3 data-slot="card-title" className="text-sm font-semibold">{title}</h3>
-      {description && (
-        <p data-slot="card-description" className="text-sm text-muted-foreground">
-          {description}
-        </p>
-      )}
+      <div className="flex flex-col gap-1">
+        <h3 data-slot="card-title" className="text-sm font-semibold">{title}</h3>
+        {description && <p data-slot="card-description" className="text-xs text-muted-foreground">{description}</p>}
+      </div>
+
+      <Button
+        type="button"
+        variant="secondary"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={toggle}
+      >
+        {open ? "Ocultar" : "Mostrar"}
+      </Button>
     </div>
   )
 }
 
 function CardPanel({ className, ...props }: React.ComponentProps<"div">) {
+  const { open, panelId } = useCard()
+
   return (
     <div
-      data-slot="card-panel"
-      className={cn("bg-white rounded-md flex flex-col gap-3 p-3", className)}
-      {...props}
-    />
+      id={panelId}
+      data-slot="card-collapsible"
+      inert={!open}
+      className={cn(
+        "grid transition-[grid-template-rows,margin-top,opacity] duration-300 ease-in-out motion-reduce:transition-none",
+        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+      )}
+    >
+      <div className="min-h-0 overflow-hidden">
+        <div
+          data-slot="card-panel"
+          className={cn("bg-white rounded-md flex flex-col gap-3 p-3", className)}
+          {...props}
+        />
+      </div>
+    </div>
   )
 }
 

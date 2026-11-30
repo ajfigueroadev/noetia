@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { format } from "date-fns"
 import { PageHeader } from '@/components/PageHeader';
 import { Card, CardContent, CardMeta, CardPanel } from '@/components/Card';
+import { VocabularioReceptivo } from '@/features/wppsi-iii/components/pruebas/VocabularioReceptivo';
+import { ReglasPrueba } from '@/features/wppsi-iii/components/pruebas/ReglasPruebas';
 
 export const Route = createFileRoute('/_home/wpsii-iii/prueba')({  component: PruebaPage })
 
@@ -35,11 +37,19 @@ function PruebaPage() {
       : '';
 
   return (
-    <section className='grid grid-cols-1 gap-4'>
-      <PageHeader title={["WPPSI-III", manual?.nombre]} description={manual?.descripcion}/>
+    <section className='grid grid-cols-1 gap-3'>
+      <div className='flex items-center justify-between'>
+        <PageHeader title={["WPPSI-III", manual?.nombre]}/>
+        <Button variant={'default'}>Regresar</Button>
+      </div>
+
+      <div className='flex justify-between items-center  mt-2 gap-1'>
+        <p className='text-sm font-medium'>Modulos</p>
+        <p className='text-xs text-muted-foreground'>Elementos de la prueba que se tienen que rellenar.</p>
+      </div>
 
       {/* Formulario Inicial de Información */}
-      <Card>
+      <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
             title={"Información de la Consulta"}
@@ -48,17 +58,15 @@ function PruebaPage() {
         </CardContent>
 
         <CardPanel>
-          <div className='grid grid-cols-2 gap-3'>
-            <Field orientation={'vertical'}>
-              <FieldLabel aria-required htmlFor='nombre-paciente'>Nombre del niño/niña</FieldLabel>
-              <Input id='nombre-paciente' placeholder='Nombre del niño o niña.'/>
-            </Field>
+          <Field orientation={'vertical'}>
+            <FieldLabel aria-required htmlFor='nombre-paciente'>Nombre del niño/niña</FieldLabel>
+            <Input id='nombre-paciente' placeholder='Nombre del niño o niña.'/>
+          </Field>
 
-            <Field orientation={'vertical'}>
-              <FieldLabel aria-required htmlFor='sexo'>Sexo</FieldLabel>
-              <Input id='sexo' placeholder='Ingrese el sexo.'/>
-            </Field>
-          </div>
+          <Field orientation={'vertical'}>
+            <FieldLabel aria-required htmlFor='sexo'>Sexo</FieldLabel>
+            <Input id='sexo' placeholder='Ingrese el sexo.'/>
+          </Field>
 
           <Field orientation={'vertical'}>
             <FieldLabel aria-required htmlFor='nombre-examinador'>Nombre del examinador</FieldLabel>
@@ -68,7 +76,7 @@ function PruebaPage() {
       </Card>
 
       {/* Formulario Calculo de edad del niño */}
-      <Card>
+      <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
             title={"Calculo de la Edad"}
@@ -138,6 +146,21 @@ function PruebaPage() {
               placeholder="Calculo automáticamente."
             />
           </Field>
+        </CardPanel>
+      </Card>
+
+      {/* Formulario de la subprueba vocabulario receptivo.  */}
+      <Card>
+        <CardContent>
+          <CardMeta
+            title={"Subprueba: Vocabulario Receptivo"}
+            description="Prueba para el niño/niña sobre la instrumentalización del vocabulario."
+          />
+        </CardContent>
+
+        <CardPanel className='p-0'>
+          <ReglasPrueba />
+          <VocabularioReceptivo/>
         </CardPanel>
       </Card>
     </section>

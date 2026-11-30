@@ -1,54 +1,74 @@
+import { Activity, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router'
 
-import { Button } from '@/components/ui/button'
+import { PageHeader } from '@/components/PageHeader';
+import { PacienteDetalle } from '@/features/pacientes/components/PacienteDetalle';
 
-import { MagnifierIcon } from '@solar-icons/react/bold'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
+import { MagnifierIcon } from '@solar-icons/react/bold'
+import { Button } from '@/components/ui/button';
+import { EyeIcon } from '@solar-icons/react/bold-duotone';
+import { AltArrowRightIcon } from '@solar-icons/react/linear';
 
 export const Route = createFileRoute('/_home/pacientes')({ component: Pacientes });
 
 const pacientes = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
   edad: '3 años, 3 meses.',
-  nombre: '(AHR-240) Alejandro Josue Sanchez Velasquez',
+  codigo: "VADT-1235",
+  nombre: 'Alejandro Josue Sanchez Velasquez',
 }))
 
+const pacienteDetalle = {
+  codigo: "VADT-1235",
+  nombre: 'Alejandro Josue Sanchez Velasquez',
+  edad: '3 años, 3 meses.',
+  fechaNacimiento: '27 de agosto de 2023',
+}
+
 function Pacientes() {
+  const [detalleAbierto, setDetalleAbierto] = useState(true)
+
   return (
-    <section className="flex flex-col gap-4">
-      {/* Encabezado */}
-      <header className="flex flex-col gap-1">
-        <h1 className="text-base font-extrabold">Pacientes</h1>
-        <p className="text-sm text-muted-foreground">Todos los pacientes registrados durante la sesión.</p>
-      </header>
-
-      {/* Buscador */}
-      <InputGroup>
-        <InputGroupAddon align={'inline-start'}>
-          <MagnifierIcon />
-        </InputGroupAddon>
-        <InputGroupInput placeholder={`${pacientes.length} items`} />
-      </InputGroup>
-
+    <section className="-m-4 flex h-dvh">
       {/* Lista de pacientes */}
-      <ul className="flex flex-col gap-3">
-        {pacientes.map((paciente) => (
-          <li
-            key={paciente.id}
-            className="relative bg-secondary flex flex-col gap-1 rounded-md border border-muted p-3"
-          >
-            <p className="text-xs text-muted-foreground">{paciente.edad}</p>
-            <p className="text-sm font-medium">{paciente.nombre}</p>
+      <section className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto p-3.5">
+        {/* Encabezado */}
+        <PageHeader
+          title={["Pacientes"]}
+          description="Todos los pacientes registrados en el sistema."
+        />
 
-            <Button
-              size="sm"
-              className="absolute top-3 right-3 font-semibold"
+        {/* Buscador */}
+        <InputGroup>
+          <InputGroupAddon align={'inline-start'}>
+            <MagnifierIcon />
+          </InputGroupAddon>
+          <InputGroupInput placeholder={`${pacientes.length} items`} />
+        </InputGroup>
+
+        {/* Lista de pacientes */}
+        <ul className="flex flex-col ml-1 gap-3">
+          {pacientes.map((paciente) => (
+            <li
+              key={paciente.id}
+              className="relative flex justify-between items-start border-b border-muted pb-3"
             >
-              Visualizar
-            </Button>
-          </li>
-        ))}
-      </ul>
+              <div className='space-y-1'>
+                <p className="text-xs text-muted-foreground">{paciente.codigo}</p>
+                <p className="text-sm font-medium">{paciente.nombre}</p>
+              </div>
+
+              <Button variant={'ghost'}><AltArrowRightIcon/></Button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Detalle del paciente (split view) */}
+      <Activity mode={detalleAbierto ? 'visible' : 'hidden'}>
+        <PacienteDetalle paciente={pacienteDetalle} />
+      </Activity>
     </section>
   )
 }

@@ -26,7 +26,7 @@ function PageHeader({ className, title, description, ...props }: PageHeaderProps
         ))}
       </h1>
       {description && (
-        <p data-slot="page-description" className="text-sm text-muted-foreground">
+        <p data-slot="page-description" className="text-sm line-clamp-2 text-muted-foreground">
           {description}
         </p>
       )}
