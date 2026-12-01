@@ -32,14 +32,6 @@ function PruebaPage() {
   // TODO: Esta ruta sera mediante un $id para obtener esto dinamicamente.
   const manual = WppsiManualesMocks.find((m) => m.id === 'preescolar-inicial');
 
-  const edad =
-    formulario.nacimiento && formulario.evaluación
-      ? calcularEdad(
-          formulario.nacimiento,
-          formulario.evaluación
-        )
-      : '';
-
   return (
     <section className='grid grid-cols-1 gap-3'>
       <div className='flex items-center justify-between'>
@@ -53,7 +45,7 @@ function PruebaPage() {
         </Link>
       </div>
 
-      <div className='flex justify-between items-center  mt-2 gap-1'>
+      <div className='flex justify-between items-center mt-3 gap-1'>
         <p className='text-sm font-medium'>Módulos (4)</p>
         <p className='text-xs text-muted-foreground'>Completa cada sección del protocolo.</p>
       </div>
@@ -149,17 +141,12 @@ function PruebaPage() {
 
           <Field orientation={'vertical'}>
             <FieldLabel htmlFor='fecha-edad'>Edad a la evaluación</FieldLabel>
-            <Input
-              disabled
-              id="edad"
-              value={edad !== '' ? `${edad} años` : ''}
-              placeholder="Calculo automáticamente."
-            />
+            <Input disabled id="edad" placeholder="Calculo automáticamente."/>
           </Field>
         </CardPanel>
       </Card>
 
-      {/* Formulario de la subprueba vocabulario receptivo.  */}
+      {/* Formulario de la subprueba vocabulario receptivo. */}
       <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
@@ -170,11 +157,11 @@ function PruebaPage() {
 
         <CardPanel className='p-0'>
           <WppsiInstrucciones />
-          <WppsiVocabularioReceptivo/>
+          <WppsiVocabularioReceptivo />
         </CardPanel>
       </Card>
 
-      {/* Formulario de la subprueba rompecabezas.  */}
+      {/* Formulario de la subprueba rompecabezas. */}
       <Card defaultOpen={false}>
         <CardContent>
           <CardMeta
@@ -185,25 +172,11 @@ function PruebaPage() {
 
         <CardPanel className='p-0'>
           <WppsiInstrucciones />
-          <WppsiRompeCabezas/>
+          <WppsiRompeCabezas />
         </CardPanel>
       </Card>
 
-      <Button variant={'default'}>Entregar Evaluación</Button>
+      <Button variant={'default'}>Entregar evaluación</Button>
     </section>
   )
-}
-
-function calcularEdad(fechaNacimiento: Date, fechaEvaluacion: Date): number {
-  let edad = fechaEvaluacion.getFullYear() - fechaNacimiento.getFullYear();
-
-  const noHaCumplidoAnos =
-    fechaEvaluacion.getMonth() < fechaNacimiento.getMonth() || (
-      fechaEvaluacion.getMonth() === fechaNacimiento.getMonth() &&
-      fechaEvaluacion.getDate() < fechaNacimiento.getDate()
-    );
-
-  if (noHaCumplidoAnos) edad--;
-
-  return edad;
 }

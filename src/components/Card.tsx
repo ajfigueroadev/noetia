@@ -11,7 +11,7 @@ type CardContextValue = {
 
 const CardContext = React.createContext<CardContextValue | null>(null)
 
-function useCard() {
+export function useCard() {
   const context = React.useContext(CardContext)
   if (!context) {
     throw new Error("CardMeta y CardPanel deben usarse dentro de <Card>")
@@ -23,7 +23,7 @@ type CardProps = React.ComponentProps<"div"> & {
   defaultOpen?: boolean
 }
 
-function Card({ className, defaultOpen = true, ...props }: CardProps) {
+export function Card({ className, defaultOpen = true, ...props }: CardProps) {
   const [open, setOpen] = React.useState(defaultOpen)
   const panelId = React.useId()
   const toggle = () => setOpen((value) => !value)
@@ -39,7 +39,7 @@ function Card({ className, defaultOpen = true, ...props }: CardProps) {
   )
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+export function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
@@ -54,7 +54,7 @@ type CardMetaProps = Omit<React.ComponentProps<"div">, "title"> & {
   description?: React.ReactNode
 }
 
-function CardMeta({ className, title, description, ...props }: CardMetaProps) {
+export function CardMeta({ className, title, description, ...props }: CardMetaProps) {
   const { open, toggle, panelId } = useCard()
 
   return (
@@ -63,7 +63,7 @@ function CardMeta({ className, title, description, ...props }: CardMetaProps) {
       className={cn("flex min-w-0 justify-between items-start", className)}
       {...props}
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <h3 data-slot="card-title" className="text-sm font-semibold">{title}</h3>
         {description && <p data-slot="card-description" className="text-xs text-muted-foreground">{description}</p>}
       </div>
@@ -81,7 +81,7 @@ function CardMeta({ className, title, description, ...props }: CardMetaProps) {
   )
 }
 
-function CardPanel({ className, ...props }: React.ComponentProps<"div">) {
+export function CardPanel({ className, ...props }: React.ComponentProps<"div">) {
   const { open, panelId } = useCard()
 
   return (
@@ -104,5 +104,3 @@ function CardPanel({ className, ...props }: React.ComponentProps<"div">) {
     </div>
   )
 }
-
-export { Card, CardContent, CardMeta, CardPanel }

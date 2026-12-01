@@ -4,17 +4,30 @@ import { Button } from "./ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar'
 
 import { Home2Icon, MedicalKitIcon, FolderIcon, KeyIcon, QuestionCircleIcon, SettingsIcon } from '@solar-icons/react/bold'
+import { AddCircleIcon } from "@solar-icons/react/bold-duotone";
 
 export function Sidebar() {
   return (
     <aside className="flex flex-col h-dvh w-52 shrink-0 border-r border-muted bg-secondary p-3">
-      <h1 className="text-xl font-extrabold">Noetia.</h1>
+      <header className="flex justify-between items-center">
+        <h1 className="inline-flex items-baseline gap-1 text-xl font-extrabold">
+          Noetia
+          <span className="bg-yellow-500 rounded-md size-2"/>
+        </h1>
+
+        <Avatar>
+          <AvatarImage src={undefined} />
+          <AvatarFallback>AM</AvatarFallback>
+        </Avatar>
+      </header>
+
+      <Button className={'mt-3'}><AddCircleIcon/> Nueva evaluación</Button>
 
       {/* Contenido de la barra lateral */}
       <section className="flex flex-col flex-1 w-full gap-3 mt-4">
         {/* Seccion de la barra lateral (Main Home) */}
         <section className="flex flex-col w-full">
-          <h2 className="text-xs font-medium mb-2">Espacio de Trabajo</h2>
+          <h2 className="text-xs font-medium mb-2">Espacio de trabajo</h2>
 
           <Link to="/">
             {({ isActive }) => (
@@ -43,7 +56,7 @@ export function Sidebar() {
 
         {/* Seccion de la barra lateral (Pruebas) */}
         <section className="flex flex-col border-t pt-4 w-full">
-          <h2 className="text-xs font-medium mb-2">Modulos Psicometricas</h2>
+          <h2 className="text-xs font-medium mb-2">Modulos psicometricos</h2>
 
           <Link to="/pacientes">
             {({ isActive }) => (
@@ -98,32 +111,53 @@ export function Sidebar() {
             )}
           </Link>
 
-          <Link to="/pacientes">
-            {({ isActive }) => (
-              <Button
-                variant={isActive ? "default" : "ghost"}
-                className={'justify-start w-full'}
-              >
-                <QuestionCircleIcon />
-                Ayuda & Recursos
-              </Button>
-            )}
-          </Link>
+
         </section>
       </section>
 
-      <footer className="flex flex-col mt-auto gap-3 w-full">
-        {/* Perfil de usuario conectado */}
-        <section className="flex gap-3 w-full items-center">
-          <Avatar>
-            <AvatarImage src="https://i.pinimg.com/736x/2b/d7/77/2bd777d7c47d056106d238c8cc2724de.jpg"/>
-            <AvatarFallback>U</AvatarFallback>
-          </Avatar>
+      <footer className="flex flex-col mt-auto gap-1 w-full">
+        <Link to="/pacientes">
+          {({ isActive }) => (
+            <Button
+              variant={isActive ? "default" : "ghost"}
+              className={'justify-start w-full'}
+            >
+              <QuestionCircleIcon />
+              Ayuda y Recursos
+            </Button>
+          )}
+        </Link>
 
-          <div className="space-y-0.5">
-            <p className="text-xs font-semibold truncate">Roxy Miguardia</p>
-            <p className="text-xs text-muted-foreground">Administradora</p>
-          </div>
+        <section className="w-full rounded-md border border-muted bg-white p-3">
+          <header className="flex items-center justify-between">
+            <h2 className="text-xs font-bold">Esta semana</h2>
+            <span className="text-xs text-muted-foreground">Nov – Dic</span>
+          </header>
+
+          <ol className="mt-2 grid grid-cols-5 gap-1 text-center leading-4">
+            <li className="rounded-sm bg-primary py-1 text-white" aria-current="date">
+              <span className="block text-xs">L</span>
+              <span className="block text-xs font-bold">30</span>
+            </li>
+            <li className="rounded-sm py-1">
+              <span className="block text-xs text-muted-foreground">M</span>
+              <span className="block text-xs font-bold">1</span>
+            </li>
+            <li className="rounded-sm py-1">
+              <span className="block text-xs text-muted-foreground">X</span>
+              <span className="block text-xs font-bold">2</span>
+            </li>
+            <li className="rounded-sm py-1">
+              <span className="block text-xs text-muted-foreground">J</span>
+              <span className="block text-xs font-bold">3</span>
+            </li>
+            <li className="rounded-sm py-1">
+              <span className="block text-xs text-muted-foreground">V</span>
+              <span className="block text-xs font-bold">4</span>
+            </li>
+          </ol>
+
+          <p className="mt-2 text-xs text-muted-foreground">3 citas hoy</p>
         </section>
       </footer>
     </aside>
