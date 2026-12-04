@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Header } from '@/components/Header';
-import { Badge } from '@/components/ui/badge';
 
 import { WppsiManuales } from '@/features/wppsi-iii/components/WppsiManuales';
 import { WppsiManualesMocks } from '@/features/wppsi-iii/manuales.mocks';
@@ -17,8 +16,8 @@ function RouteComponent() {
       />
 
       <div className='flex justify-between items-center mt-3 gap-1'>
-        <Badge variant={'secondary'}>Disponibles ({WppsiManualesMocks.length})</Badge>
-        <Badge variant={'secondary'}>Organizadas por rango de edad</Badge>
+        <p className='text-xs text-muted-foreground'>Manuales ({WppsiManualesMocks.length} Disponibles)</p>
+        <p className='text-xs text-muted-foreground'>Organizadas por rango de edad</p>
       </div>
 
       <WppsiManuales />

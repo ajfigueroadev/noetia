@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "./ui/button";
-import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar'
+import { Avatar, AvatarImage, AvatarFallback, AvatarBadge } from './ui/avatar'
 
 import { Home2Icon, MedicalKitIcon, FolderIcon, KeyIcon, QuestionCircleIcon, SettingsIcon } from '@solar-icons/react/bold'
 import { AddCircleIcon } from "@solar-icons/react/bold-duotone";
@@ -9,25 +9,30 @@ import { AddCircleIcon } from "@solar-icons/react/bold-duotone";
 export function Sidebar() {
   return (
     <aside className="flex flex-col h-dvh w-52 shrink-0 border-r border-muted bg-secondary p-3">
-      <header className="flex justify-between items-center">
-        <h1 className="inline-flex items-baseline gap-1 text-xl font-extrabold">
-          NeuroTest
-          <span className="bg-destructive rounded-md size-2"/>
+      <header className="flex justify-between items-start">
+        <h1 className="inline-flex items-baseline gap-1 text-[1.4rem] font-extrabold">
+          NeuroTest <span className="bg-primary rounded-md size-2.5"/>
         </h1>
 
-        <Avatar>
+        <Avatar size={"default"}>
           <AvatarImage src={undefined} />
-          <AvatarFallback>AM</AvatarFallback>
+          <AvatarFallback>AJ</AvatarFallback>
+          <AvatarBadge className="bg-yellow-500"/>
         </Avatar>
       </header>
 
-      <Button className={'mt-3'}><AddCircleIcon/> Nueva evaluación</Button>
+      <Button
+        className={'justify-start mt-3'}
+      >
+        <AddCircleIcon />
+        Nueva evaluación
+      </Button>
 
       {/* Contenido de la barra lateral */}
       <section className="flex flex-col flex-1 w-full gap-3 mt-4">
         {/* Seccion de la barra lateral (Main Home) */}
         <section className="flex flex-col border-t pt-3 w-full">
-          <h2 className="text-xs font-medium mb-1">Espacio de trabajo</h2>
+          <h2 className="text-xs font-semibold mb-1">Espacio de trabajo</h2>
 
           <Link to="/">
             {({ isActive }) => (
@@ -56,7 +61,7 @@ export function Sidebar() {
 
         {/* Seccion de la barra lateral (Pruebas) */}
         <section className="flex flex-col border-t pt-3 w-full">
-          <h2 className="text-xs font-medium mb-1">Modulos psicometricos</h2>
+          <h2 className="text-xs font-semibold mb-1">Modulos psicometricos</h2>
 
           <Link to="/pacientes">
             {({ isActive }) => (
@@ -85,7 +90,7 @@ export function Sidebar() {
 
         {/* Seccion de la barra lateral (Administración) */}
         <section className="flex flex-col border-t pt-3 w-full">
-          <h2 className="text-xs font-medium mb-1">Administraciónes</h2>
+          <h2 className="text-xs font-semibold mb-1">Administraciónes</h2>
 
           <Link to="/pacientes">
             {({ isActive }) => (
@@ -128,7 +133,7 @@ export function Sidebar() {
           )}
         </Link>
 
-        <section className="w-full rounded-md border border-muted bg-white p-3">
+        <section className="w-full rounded-md border bg-muted p-3">
           <header className="flex items-center justify-between">
             <h2 className="text-xs font-bold">Esta semana</h2>
             <span className="text-xs text-muted-foreground">Nov – Dic</span>

@@ -74,7 +74,7 @@ export function WppsiVocabularioReceptivo({ onChange }: WppsiVocabularioReceptiv
       </div>
 
       <div className="grid grid-cols-3 items-center gap-3">
-        {ITEMS_VOCABULARIORECEPTIVO.map((item, index) => (
+        {items.map((item, index) => (
           <Fragment key={index + 1}>
             <p className="text-sm">{index + 1}. {item.reactivo}</p>
 

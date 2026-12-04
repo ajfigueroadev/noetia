@@ -3,9 +3,8 @@ import { Button } from "@/components/ui/button"
 
 import { WppsiManualesMocks } from "@/features/wppsi-iii/manuales.mocks"
 
-import { ArrowRightIcon } from "@solar-icons/react/linear"
-import { ClockCircleIcon, AccessibilityIcon } from "@solar-icons/react/bold-duotone"
 import { Card, CardContent, CardMeta, CardPanel } from "@/components/Card"
+import { RoundArrowRightIcon, ClockCircleIcon, AccessibilityIcon } from "@solar-icons/react/bold-duotone"
 
 export function WppsiManuales() {
   return (
@@ -73,7 +72,10 @@ export function WppsiManuales() {
 
             {/* Acciones establecidas para la prueba */}
             <Link to="/wppsi-iii/prueba" className="ml-auto">
-              <Button variant={'default'}> Aplicar <ArrowRightIcon/> </Button>
+              <Button variant={'default'}>
+                <RoundArrowRightIcon />
+                Aplicar
+              </Button>
             </Link>
           </CardPanel>
         </Card>

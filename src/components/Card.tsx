@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "cn"
 import { Button } from "./ui/button"
+import { RoundArrowDownIcon, RoundArrowUpIcon } from "@solar-icons/react/bold-duotone"
 
 type CardContextValue = {
   open: boolean
@@ -64,18 +65,20 @@ export function CardMeta({ className, title, description, ...props }: CardMetaPr
       {...props}
     >
       <div className="flex flex-col gap-1">
-        <h3 data-slot="card-title" className="text-sm font-semibold">{title}</h3>
-        {description && <p data-slot="card-description" className="text-xs text-muted-foreground">{description}</p>}
+        <h3 data-slot="card-title" className="text-sm font-medium">{title}</h3>
+        {description && (
+          <p data-slot="card-description" className="text-xs text-muted-foreground">{description}</p>
+        )}
       </div>
 
       <Button
-        type="button"
-        variant="secondary"
+        variant="muted"
+        onClick={toggle}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={toggle}
       >
         {open ? "Ocultar" : "Mostrar"}
+        {open ? <RoundArrowUpIcon/> : <RoundArrowDownIcon/>}
       </Button>
     </div>
   )

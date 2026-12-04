@@ -14,11 +14,11 @@ import { WppsiVocabularioReceptivo } from '@/features/wppsi-iii/components/Wppsi
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Calendar } from '@/components/ui/calendar';
-import { Badge } from '@/components/ui/badge';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Card, CardContent, CardMeta, CardPanel } from '@/components/Card';
-import { CheckCircleIcon } from '@solar-icons/react/bold-duotone';
+
+import { DocumentIcon, RoundArrowLeftIcon, RoundArrowUpIcon } from '@solar-icons/react/bold-duotone';
 
 export const Route = createFileRoute('/_home/wppsi-iii/prueba')({ component: PruebaPage })
 
@@ -43,13 +43,16 @@ function PruebaPage() {
           description="Evaluación de las capacidades cognitivas en niños y niñas."
         />
         <Link to='/wppsi-iii'>
-          <Button variant={'default'}>Regresar</Button>
+          <Button variant={'default'}>
+            <RoundArrowLeftIcon />
+            Regresar
+          </Button>
         </Link>
       </div>
 
       <div className='flex justify-between items-center mt-3 gap-1'>
-        <Badge variant={'secondary'}>Modulos (4)</Badge>
-        <Badge variant={'secondary'}>Completa cada sección del protocolo.</Badge>
+        <p className='text-xs text-muted-foreground'>Modulos (4 Disponibles)</p>
+        <p className='text-xs text-muted-foreground'>Completa cada sección del protocolo.</p>
       </div>
 
       {/* Formulario Inicial de Información */}
@@ -206,7 +209,13 @@ function PruebaPage() {
         </CardPanel>
       </Card>
 
-      <Button variant={'default'}>Entregar evaluación</Button>
+      <Button
+        className={'ml-auto'}
+        variant={'default'}
+      >
+        <DocumentIcon />
+        Entregar evaluación
+      </Button>
     </section>
   )
 }
