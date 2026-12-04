@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/PageHeader";
+import { Header } from "@/components/Header";
 
 import { StatCard } from "@/features/dashboard/components/StatCard";
 import { StatPatients } from "@/features/dashboard/components/StatPatients";
@@ -13,7 +13,7 @@ function Dashboard() {
   return (
     <section className="grid grid-cols-1 gap-3">
       <div className="flex items-center justify-between">
-        <PageHeader
+        <Header
           title={["Dashboard", "Resumen"]}
           description="Bienvenido de vuelta, Alejandro Sanchez."
         />

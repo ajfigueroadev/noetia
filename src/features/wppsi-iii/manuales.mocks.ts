@@ -3,7 +3,7 @@ export const WppsiManualesMocks = [
     id: 'preescolar-inicial',
     nombre: 'WPPSI-III (2:6 – 3:11)',
     descripcion: 'Explora las habilidades cognitivas durante la primera infancia, evaluando aspectos como el lenguaje, la percepción visual y la resolución de problemas mediante actividades adaptadas a la edad.',
-    edad: '2 años 6 meses a 3 años 11 meses',
+    edades: ["2 años 6 meses", "3 años 11 meses"],
     duracion: '30 a 45 minutos',
     subpruebas: [
       {
@@ -20,7 +20,7 @@ export const WppsiManualesMocks = [
     id: 'preescolar-avanzado',
     nombre: 'WPPSI-III (4:0 – 7:3)',
     descripcion: 'Evalúa habilidades cognitivas como el razonamiento, la comprensión verbal, la formación de conceptos y el procesamiento visual mediante tareas variadas.',
-    edad: '4 años a 7 años 3 meses',
+    edades: ["4 años", "7 años 3 meses"],
     duracion: '45 a 60 minutos',
     subpruebas: [
       {

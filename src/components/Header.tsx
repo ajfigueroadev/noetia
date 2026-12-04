@@ -7,7 +7,7 @@ type PageHeaderProps = Omit<React.ComponentProps<"header">, "title"> & {
   description?: React.ReactNode
 }
 
-function PageHeader({ className, title, description, ...props }: PageHeaderProps) {
+function Header({ className, title, description, ...props }: PageHeaderProps) {
   return (
     <header
       data-slot="page-header"
@@ -34,4 +34,4 @@ function PageHeader({ className, title, description, ...props }: PageHeaderProps
   )
 }
 
-export { PageHeader }
+export { Header }

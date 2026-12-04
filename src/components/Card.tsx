@@ -63,7 +63,7 @@ export function CardMeta({ className, title, description, ...props }: CardMetaPr
       className={cn("flex min-w-0 justify-between items-start", className)}
       {...props}
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1">
         <h3 data-slot="card-title" className="text-sm font-semibold">{title}</h3>
         {description && <p data-slot="card-description" className="text-xs text-muted-foreground">{description}</p>}
       </div>
@@ -94,10 +94,10 @@ export function CardPanel({ className, ...props }: React.ComponentProps<"div">) 
         open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       )}
     >
-      <div className="min-h-0 overflow-hidden">
+      <div className="min-h-0 shadow-xs overflow-hidden">
         <div
           data-slot="card-panel"
-          className={cn("bg-white rounded-md flex flex-col gap-3 p-3", className)}
+          className={cn("bg-white border border-muted rounded-md flex flex-col gap-3 p-3", className)}
           {...props}
         />
       </div>

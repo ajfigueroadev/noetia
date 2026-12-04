@@ -1,7 +1,7 @@
 import { Activity, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router'
 
-import { PageHeader } from '@/components/PageHeader';
+import { Header } from '@/components/Header';
 import { PacienteDetalle } from '@/features/pacientes/components/PacienteDetalle';
 
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group';
@@ -33,7 +33,7 @@ function Pacientes() {
       {/* Lista de pacientes */}
       <section className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto p-3.5">
         {/* Encabezado */}
-        <PageHeader
+        <Header
           title={["Pacientes"]}
           description="Todos los pacientes registrados en el sistema."
         />
