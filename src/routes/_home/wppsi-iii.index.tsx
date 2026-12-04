@@ -11,7 +11,7 @@ function RouteComponent() {
   return (
     <section className='grid grid-cols-1 gap-3'>
       <Header
-        title={["WPPSI-III", "Pruebas"]}
+        title={["WPPSI-III", "Evaluaciones"]}
         description="Escala de inteligencia de Wechsler para preescolar y primaria."
       />
 

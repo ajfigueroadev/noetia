@@ -47,8 +47,8 @@ function PatientCard({ patient } : { patient: Patient }) {
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground font-medium">{patient.prueba}</p>
-      <p className="text-xs text-muted-foreground font-medium">{patient.fecha}</p>
+      <p className="text-xs text-muted-foreground">{patient.prueba}</p>
+      <p className="text-xs text-muted-foreground">{patient.fecha}</p>
 
       <Badge variant={'secondary'}>{patient.estado}</Badge>
     </article>

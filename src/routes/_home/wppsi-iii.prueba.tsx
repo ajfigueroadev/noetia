@@ -161,7 +161,7 @@ function PruebaPage() {
           <WppsiInstrucciones />
           <WppsiVocabularioReceptivo
             onChange={(items, puntuacionTotal) => {
-              console.log(items, puntuacionTotal);
+              console.log({ items, puntuacionTotal });
             }}
           />
         </CardPanel>

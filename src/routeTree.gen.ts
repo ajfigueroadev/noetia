@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as HomeRouteRouteImport } from './routes/_home/route'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomePacientesRouteImport } from './routes/_home/pacientes'
+import { Route as HomeWiscVIndexRouteImport } from './routes/_home/wisc-v.index'
 import { Route as HomeWppsiIiiIndexRouteImport } from './routes/_home/wppsi-iii.index'
 import { Route as HomeWppsiIiiPruebaRouteImport } from './routes/_home/wppsi-iii.prueba'
 
@@ -29,6 +30,11 @@ const HomePacientesRoute = HomePacientesRouteImport.update({
   path: '/pacientes',
   getParentRoute: () => HomeRouteRoute,
 } as any)
+const HomeWiscVIndexRoute = HomeWiscVIndexRouteImport.update({
+  id: '/wisc-v/',
+  path: '/wisc-v/',
+  getParentRoute: () => HomeRouteRoute,
+} as any)
 const HomeWppsiIiiIndexRoute = HomeWppsiIiiIndexRouteImport.update({
   id: '/wppsi-iii/',
   path: '/wppsi-iii/',
@@ -44,12 +50,14 @@ export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
   '/pacientes': typeof HomePacientesRoute
   '/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/wisc-v/': typeof HomeWiscVIndexRoute
   '/wppsi-iii/': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRoutesByTo {
   '/pacientes': typeof HomePacientesRoute
   '/': typeof HomeIndexRoute
   '/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/wisc-v': typeof HomeWiscVIndexRoute
   '/wppsi-iii': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRoutesById {
@@ -58,19 +66,22 @@ export interface FileRoutesById {
   '/_home/pacientes': typeof HomePacientesRoute
   '/_home/': typeof HomeIndexRoute
   '/_home/wppsi-iii/prueba': typeof HomeWppsiIiiPruebaRoute
+  '/_home/wisc-v/': typeof HomeWiscVIndexRoute
   '/_home/wppsi-iii/': typeof HomeWppsiIiiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pacientes' | '/wppsi-iii/prueba' | '/wppsi-iii/'
+  fullPaths:
+    '/' | '/pacientes' | '/wppsi-iii/prueba' | '/wisc-v/' | '/wppsi-iii/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/pacientes' | '/' | '/wppsi-iii/prueba' | '/wppsi-iii'
+  to: '/pacientes' | '/' | '/wppsi-iii/prueba' | '/wisc-v' | '/wppsi-iii'
   id:
     | '__root__'
     | '/_home'
     | '/_home/pacientes'
     | '/_home/'
     | '/_home/wppsi-iii/prueba'
+    | '/_home/wisc-v/'
     | '/_home/wppsi-iii/'
   fileRoutesById: FileRoutesById
 }
@@ -101,6 +112,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomePacientesRouteImport
       parentRoute: typeof HomeRouteRoute
     }
+    '/_home/wisc-v/': {
+      id: '/_home/wisc-v/'
+      path: '/wisc-v'
+      fullPath: '/wisc-v/'
+      preLoaderRoute: typeof HomeWiscVIndexRouteImport
+      parentRoute: typeof HomeRouteRoute
+    }
     '/_home/wppsi-iii/': {
       id: '/_home/wppsi-iii/'
       path: '/wppsi-iii'
@@ -122,6 +140,7 @@ interface HomeRouteRouteChildren {
   HomePacientesRoute: typeof HomePacientesRoute
   HomeIndexRoute: typeof HomeIndexRoute
   HomeWppsiIiiPruebaRoute: typeof HomeWppsiIiiPruebaRoute
+  HomeWiscVIndexRoute: typeof HomeWiscVIndexRoute
   HomeWppsiIiiIndexRoute: typeof HomeWppsiIiiIndexRoute
 }
 
@@ -129,6 +148,7 @@ const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomePacientesRoute: HomePacientesRoute,
   HomeIndexRoute: HomeIndexRoute,
   HomeWppsiIiiPruebaRoute: HomeWppsiIiiPruebaRoute,
+  HomeWiscVIndexRoute: HomeWiscVIndexRoute,
   HomeWppsiIiiIndexRoute: HomeWppsiIiiIndexRoute,
 }
 

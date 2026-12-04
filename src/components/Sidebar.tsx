@@ -63,9 +63,10 @@ export function Sidebar() {
         <section className="flex flex-col border-t pt-3 w-full">
           <h2 className="text-xs font-semibold mb-1">Modulos psicometricos</h2>
 
-          <Link to="/pacientes">
+          <Link disabled to="/wisc-v">
             {({ isActive }) => (
               <Button
+                disabled={true}
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
@@ -92,9 +93,10 @@ export function Sidebar() {
         <section className="flex flex-col border-t pt-3 w-full">
           <h2 className="text-xs font-semibold mb-1">Administraciónes</h2>
 
-          <Link to="/pacientes">
+          <Link disabled to="/wisc-v">
             {({ isActive }) => (
               <Button
+                disabled={true}
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
@@ -104,9 +106,10 @@ export function Sidebar() {
             )}
           </Link>
 
-          <Link to="/pacientes">
+          <Link disabled to="/wisc-v">
             {({ isActive }) => (
               <Button
+                disabled={true}
                 variant={isActive ? "default" : "ghost"}
                 className={'justify-start w-full'}
               >
@@ -121,9 +124,10 @@ export function Sidebar() {
       </section>
 
       <footer className="flex flex-col mt-auto gap-1 w-full">
-        <Link to="/pacientes">
+        <Link disabled to="/wisc-v">
           {({ isActive }) => (
             <Button
+              disabled={true}
               variant={isActive ? "default" : "ghost"}
               className={'justify-start w-full'}
             >

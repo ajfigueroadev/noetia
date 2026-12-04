@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { StatCard } from "@/features/dashboard/components/StatCard";
 import { StatPatients } from "@/features/dashboard/components/StatPatients";
 import { AnnualChart } from "@/features/dashboard/components/AnnualChart";
+import { WidgetAddIcon } from "@solar-icons/react/bold-duotone";
 
 export const Route = createFileRoute("/_home/")({ component: Dashboard });
 
@@ -18,7 +19,10 @@ function Dashboard() {
           description="Bienvenido de vuelta, Alejandro Sanchez."
         />
 
-        <Button variant={'default'}>Personalizar Widgets</Button>
+        <Button variant={'default'}>
+          <WidgetAddIcon/>
+          Personalizar widgets
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-3">

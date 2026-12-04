@@ -14,8 +14,8 @@ export function WppsiManuales() {
           <CardContent className="flex flex-row items-start gap-3">
             <img
               inert={true}
-              src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flookaside.fbsbx.com%2Flookaside%2Fcrawler%2Fmedia%2F%3Fmedia_id%3D1299198076831006&f=1&nofb=1&ipt=56835b72c67b1b6ada481cfb715d54b748f30e25d3245a61a4ecd4126d715e9e&ipo=images"
-              className="h-33 object-cover saturate-110 rounded-sm"
+              src={manual.imagen ?? undefined}
+              className="h-33 w-22 object-cover rounded-sm"
             />
 
             <section className="flex flex-col gap-3">
