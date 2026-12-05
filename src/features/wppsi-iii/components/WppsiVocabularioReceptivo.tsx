@@ -80,27 +80,21 @@ export function WppsiVocabularioReceptivo({ onChange }: WppsiVocabularioReceptiv
 
             <ToggleGroup
               className="flex-wrap bg-secondary rounded-md"
-              spacing={1}
               value={item.respuesta === null ? [] : [item.respuesta]}
               onValueChange={(valores) => actualizar(index, { respuesta: valores[0] ?? null })}
             >
               {item.opciones.map((opcion) => (
-                <ToggleGroupItem key={opcion} value={opcion}>
-                  {opcion}
-                </ToggleGroupItem>
+                <ToggleGroupItem key={opcion} value={opcion}>{opcion}</ToggleGroupItem>
               ))}
             </ToggleGroup>
 
             <ToggleGroup
               className="bg-secondary rounded-md"
-              spacing={1}
               value={[String(item.puntuacion)]}
               onValueChange={(valores) => actualizar(index, { puntuacion: Number(valores[0] ?? 0) })}
             >
               {["0", "1"].map((puntuacion) => (
-                <ToggleGroupItem key={puntuacion} value={puntuacion}>
-                  {puntuacion}
-                </ToggleGroupItem>
+                <ToggleGroupItem key={puntuacion} value={puntuacion}>{puntuacion}</ToggleGroupItem>
               ))}
             </ToggleGroup>
           </Fragment>
